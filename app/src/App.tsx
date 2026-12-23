@@ -5,7 +5,7 @@ export function App() {
   return (
     <div className="app">
       <Map
-        mapboxAccessToken="pk.eyJ1IjoiZGFya3B3aHkiLCJhIjoiY215MDdoMXBhMDFxczJ6bzI1ZXh1Z2R6MSJ9.O2QDIPIiPUoSjFRwHnTyVQ"
+        mapboxAccessToken={process.env.BUN_PUBLIC_MAPBOX_TOKEN}
         initialViewState={{
           longitude: -122.4,
           latitude: 37.8,
