@@ -1,22 +1,19 @@
-import { APITester } from "./APITester";
+import Map from "react-map-gl/mapbox";
 import "./index.css";
-
-import logo from "./logo.svg";
-import reactLogo from "./react.svg";
 
 export function App() {
   return (
     <div className="app">
-      <div className="logo-container">
-        <img src={logo} alt="Bun Logo" className="logo bun-logo" />
-        <img src={reactLogo} alt="React Logo" className="logo react-logo" />
-      </div>
-
-      <h1>Bun + React</h1>
-      <p>
-        Edit <code>src/App.tsx</code> and save to test HMR
-      </p>
-      <APITester />
+      <Map
+        mapboxAccessToken="pk.eyJ1IjoiZGFya3B3aHkiLCJhIjoiY215MDdoMXBhMDFxczJ6bzI1ZXh1Z2R6MSJ9.O2QDIPIiPUoSjFRwHnTyVQ"
+        initialViewState={{
+          longitude: -122.4,
+          latitude: 37.8,
+          zoom: 14,
+        }}
+        style={{ width: 600, height: 400 }}
+        mapStyle="mapbox://styles/mapbox/streets-v9"
+      />
     </div>
   );
 }
