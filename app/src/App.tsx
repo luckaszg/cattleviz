@@ -64,8 +64,16 @@ export function App() {
     return () => mapRef.current.remove();
   }, []);
 
+  function handleDrawPoint() {
+    drawRef.current?.changeMode("draw_point");
+  }
+
   function handleDrawPolygon() {
     drawRef.current?.changeMode("draw_polygon");
+  }
+
+  function handleDrawLineString() {
+    drawRef.current?.changeMode("draw_line_string");
   }
 
   function handleDelete() {
@@ -82,6 +90,13 @@ export function App() {
       <div className="bottom-panel">
         <button
           type="button"
+          className="icon-button mapbox-gl-draw_point"
+          title="Draw a point"
+          aria-label="Draw a point"
+          onClick={handleDrawPoint}
+        />
+        <button
+          type="button"
           className="icon-button mapbox-gl-draw_polygon"
           title="Draw polygon"
           aria-label="Draw polygon"
@@ -93,6 +108,13 @@ export function App() {
           title="Delete selected polygon"
           aria-label="Delete selected polygon"
           onClick={handleDelete}
+        />
+        <button
+          type="button"
+          className="icon-button mapbox-gl-draw_line"
+          title="Draw Line String"
+          aria-label="Draw a Line String"
+          onClick={handleDrawLineString}
         />
         <button type="button" className="save-button" onClick={handleSave}>
           Save
