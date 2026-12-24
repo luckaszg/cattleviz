@@ -84,41 +84,57 @@ export function App() {
     console.log("saved");
   }
 
+  const mapControls = [
+    {
+      className: "icon-button mapbox-gl-draw_point",
+      title: "Draw a point",
+      "aria-label": "Draw a point",
+      onClick: () => drawRef.current?.changeMode("draw_point"),
+    },
+    {
+      className: "icon-button mapbox-gl-draw_polygon",
+      title: "Draw a polygon",
+      "aria-label": "Draw a polygon",
+      onClick: () => drawRef.current?.changeMode("draw_polygon"),
+    },
+    {
+      className: "icon-button mapbox-gl-draw_line",
+      title: "Draw a Line String",
+      "aria-label": "Draw a Line String",
+      onClick: () => drawRef.current?.changeMode("draw_line_string"),
+    },
+
+    {
+      className: "icon-button mapbox-gl-draw_trash",
+      title: "Delete selected item",
+      "aria-label": "Delete selected item",
+      onClick: () => drawRef.current?.trash(),
+    },
+    {
+      className: "save-button",
+      title: "Save",
+      onClick: () => console.log("saved"),
+    },
+  ];
+
   return (
     <>
       <div id="map-container" ref={mapContainerRef} />
       <div className="bottom-panel">
-        <button
-          type="button"
-          className="icon-button mapbox-gl-draw_point"
-          title="Draw a point"
-          aria-label="Draw a point"
-          onClick={handleDrawPoint}
-        />
-        <button
-          type="button"
-          className="icon-button mapbox-gl-draw_polygon"
-          title="Draw polygon"
-          aria-label="Draw polygon"
-          onClick={handleDrawPolygon}
-        />
-        <button
-          type="button"
-          className="icon-button mapbox-gl-draw_trash"
-          title="Delete selected polygon"
-          aria-label="Delete selected polygon"
-          onClick={handleDelete}
-        />
-        <button
-          type="button"
-          className="icon-button mapbox-gl-draw_line"
-          title="Draw Line String"
-          aria-label="Draw a Line String"
-          onClick={handleDrawLineString}
-        />
-        <button type="button" className="save-button" onClick={handleSave}>
-          Save
-        </button>
+        {mapControls.map((mapControl) => (
+          <button
+            type="button"
+            className={
+              mapControl.title == "Save"
+                ? `${mapControl.className}`
+                : `icon-button ${mapControl.className}`
+            }
+            title={mapControl.title}
+            onClick={mapControl.onClick}
+          >
+            {mapControl.title == "Save" && mapControl.title}
+          </button>
+        ))}
       </div>
     </>
   );
