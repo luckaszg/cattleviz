@@ -19,6 +19,7 @@ const usMetricFormatter = Intl.NumberFormat("en-US");
 export function App() {
   const mapRef = useRef(null);
   const mapContainerRef = useRef(null);
+  const drawRef = useRef(null);
 
   const [center, setCenter] = useState(INITIAL_CENTER);
   const [zoom, setZoom] = useState(INITIAL_ZOOM);
@@ -38,14 +39,11 @@ export function App() {
 
     const draw = new MapboxDraw({
       displayControlsDefault: false,
-      controls: {
-        polygon: true,
-        trash: true,
-      },
       defaultMode: "draw_polygon",
     });
 
     mapRef.current.addControl(draw);
+    drawRef.current = draw;
 
     // print polygon id when clicked
     mapRef.current?.on("draw.selectionchange", (e: MapMouseEvent) => {
@@ -66,9 +64,40 @@ export function App() {
     return () => mapRef.current.remove();
   }, []);
 
+  function handleDrawPolygon() {
+    drawRef.current?.changeMode("draw_polygon");
+  }
+
+  function handleDelete() {
+    drawRef.current?.trash();
+  }
+
+  function handleSave() {
+    console.log("saved");
+  }
+
   return (
     <>
       <div id="map-container" ref={mapContainerRef} />
+      <div className="bottom-panel">
+        <button
+          type="button"
+          className="icon-button mapbox-gl-draw_polygon"
+          title="Draw polygon"
+          aria-label="Draw polygon"
+          onClick={handleDrawPolygon}
+        />
+        <button
+          type="button"
+          className="icon-button mapbox-gl-draw_trash"
+          title="Delete selected polygon"
+          aria-label="Delete selected polygon"
+          onClick={handleDelete}
+        />
+        <button type="button" className="save-button" onClick={handleSave}>
+          Save
+        </button>
+      </div>
     </>
   );
 }

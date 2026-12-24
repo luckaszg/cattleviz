@@ -35,3 +35,65 @@
   border-radius: 10px;
   cursor: pointer;
 }
+
+.bottom-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 40px; /* keeps the Mapbox logo and attribution visible */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 12px 16px;
+  background-color: rgb(35 55 75 / 90%);
+  border-radius: 8px;
+}
+
+.save-button {
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #ffcc00;
+  color: #1a1a1a;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.save-button:hover {
+  background-color: #ffd633;
+}
+
+.save-button:active {
+  transform: scale(0.92);
+  background-color: #e6b800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-button {
+    transition: none;
+  }
+
+  .save-button:active {
+    transform: none;
+  }
+}
+
+/* the icon images come from the mapbox-gl-draw_* classes */
+.icon-button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background-color: #e6e6e6;
+}
