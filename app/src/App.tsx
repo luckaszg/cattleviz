@@ -78,22 +78,36 @@ export function App() {
 
     // print polygon id when clicked
     mapRef.current?.on("draw.selectionchange", (e: MapMouseEvent) => {
-      console.log(e);
-      const polygon = e.features[0];
-      if (!polygon) return;
+      const feature = e.features[0];
+      if (!feature) return;
 
-      const polygonArea = usMetricFormatter.format(turf.area(polygon));
+      const featureType = feature?.geometry.type;
 
-      const polygonCenter = turf.centroid(polygon).geometry.coordinates;
+      const featureArea = usMetricFormatter.format(turf.area(feature));
+      const featureCenter = turf.centroid(feature).geometry.coordinates;
 
-      new mapboxgl.Popup()
-        .setLngLat(polygonCenter)
-        .setHTML(`Area: ${polygonArea} m<sup>2</sup>`)
-        .addTo(mapRef.current);
+      if (featureType === "Polygon") {
+        new mapboxgl.Popup()
+          .setLngLat(featureCenter)
+          .setHTML(`Area: ${featureArea} m<sup>2</sup>`)
+          .addTo(mapRef.current);
+      } else if (featureType === "LineString") {
+        const lineStringLength = turf.length(feature, { units: "meters" });
+
+        new mapboxgl.Popup()
+          .setLngLat(featureCenter)
+          .setHTML(`Diameter: ${Math.round(lineStringLength * 100) / 100} m`)
+          .addTo(mapRef.current);
+      }
     });
 
     mapRef.current?.on("draw.create", (e: MapMouseEvent) => {
-      if (e.features[0]?.geometry.type === "Point") {
+      const feature = e.features[0];
+      if (!feature) return;
+
+      const featureType = feature?.geometry.type;
+
+      if (featureType === "Point") {
         setTimeout(() => {
           draw.changeMode("draw_point");
         }, 0);
