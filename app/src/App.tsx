@@ -25,7 +25,38 @@ export function App() {
   const [zoom, setZoom] = useState(INITIAL_ZOOM);
   const [pitch, setPitch] = useState(INITIAL_PITCH);
 
-  const [roundedArea, setRoundedArea] = useState({});
+  const mapControls = [
+    {
+      className: "icon-button mapbox-gl-draw_point",
+      title: "Draw a point",
+      "aria-label": "Draw a point",
+      onClick: () => drawRef.current?.changeMode("draw_point"),
+    },
+    {
+      className: "icon-button mapbox-gl-draw_polygon",
+      title: "Draw a polygon",
+      "aria-label": "Draw a polygon",
+      onClick: () => drawRef.current?.changeMode("draw_polygon"),
+    },
+    {
+      className: "icon-button mapbox-gl-draw_line",
+      title: "Draw a Line String",
+      "aria-label": "Draw a Line String",
+      onClick: () => drawRef.current?.changeMode("draw_line_string"),
+    },
+
+    {
+      className: "icon-button mapbox-gl-draw_trash",
+      title: "Delete selected item",
+      "aria-label": "Delete selected item",
+      onClick: () => drawRef.current?.trash(),
+    },
+    {
+      className: "save-button",
+      title: "Save",
+      onClick: () => console.log("saved"),
+    },
+  ];
 
   useEffect(() => {
     mapRef.current = new mapboxgl.Map({
@@ -61,61 +92,16 @@ export function App() {
         .addTo(mapRef.current);
     });
 
+    mapRef.current?.on("draw.create", (e: MapMouseEvent) => {
+      if (e.features[0]?.geometry.type === "Point") {
+        setTimeout(() => {
+          draw.changeMode("draw_point");
+        }, 0);
+      }
+    });
+
     return () => mapRef.current.remove();
   }, []);
-
-  function handleDrawPoint() {
-    drawRef.current?.changeMode("draw_point");
-  }
-
-  function handleDrawPolygon() {
-    drawRef.current?.changeMode("draw_polygon");
-  }
-
-  function handleDrawLineString() {
-    drawRef.current?.changeMode("draw_line_string");
-  }
-
-  function handleDelete() {
-    drawRef.current?.trash();
-  }
-
-  function handleSave() {
-    console.log("saved");
-  }
-
-  const mapControls = [
-    {
-      className: "icon-button mapbox-gl-draw_point",
-      title: "Draw a point",
-      "aria-label": "Draw a point",
-      onClick: () => drawRef.current?.changeMode("draw_point"),
-    },
-    {
-      className: "icon-button mapbox-gl-draw_polygon",
-      title: "Draw a polygon",
-      "aria-label": "Draw a polygon",
-      onClick: () => drawRef.current?.changeMode("draw_polygon"),
-    },
-    {
-      className: "icon-button mapbox-gl-draw_line",
-      title: "Draw a Line String",
-      "aria-label": "Draw a Line String",
-      onClick: () => drawRef.current?.changeMode("draw_line_string"),
-    },
-
-    {
-      className: "icon-button mapbox-gl-draw_trash",
-      title: "Delete selected item",
-      "aria-label": "Delete selected item",
-      onClick: () => drawRef.current?.trash(),
-    },
-    {
-      className: "save-button",
-      title: "Save",
-      onClick: () => console.log("saved"),
-    },
-  ];
 
   return (
     <>
